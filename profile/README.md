@@ -25,7 +25,6 @@ Captured from QEMU `virt` at 1024×768, on the system as it boots today.
 | [Metallium-greeter](https://github.com/MetalliumOS/Metallium-greeter) | The login screen: unlock the data volume, first-boot setup, log in, recovery key |
 | [Metallium-networking](https://github.com/MetalliumOS/Metallium-networking) | The IP stack, network service, virtio-net driver, HTTP client |
 | [Metallium-entropy](https://github.com/MetalliumOS/Metallium-entropy) | The virtio-rng driver that feeds the kernel's random generator |
-| [Metallium-input](https://github.com/MetalliumOS/Metallium-input) | Input contract and touch drivers (placeholder, nothing written yet) |
 | [Metallium-os-rock3c](https://github.com/MetalliumOS/Metallium-os-rock3c) | Board port: Radxa ROCK 3C (RK3566) |
 | [Metallium-fajita](https://github.com/MetalliumOS/Metallium-fajita) | Board port: OnePlus 6T (SDM845) |
 
