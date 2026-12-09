@@ -19,23 +19,23 @@ Captured from QEMU `virt` at 1024×768, on the system as it boots today.
 
 | Repository | What it is |
 |---|---|
-| [metallium-os](https://github.com/MetalliumOS/metallium-os) | The kernel: boot, memory, scheduler, capabilities, IPC, IOMMU, plus the system programs, storage, program manager and tools |
-| [eclipse-ui](https://github.com/MetalliumOS/eclipse-ui) | The toolkit: window protocol, client library, themes, fonts, on-screen keyboard |
-| [eclipse-shell](https://github.com/MetalliumOS/eclipse-shell) | The desktop: start screen, program list, action centre, Settings, Files, Terminal |
-| [metallium-greeter](https://github.com/MetalliumOS/metallium-greeter) | The login screen: unlock the data volume, first-boot setup, log in, recovery key |
-| [metallium-networking-userspace](https://github.com/MetalliumOS/metallium-networking-userspace) | The IP stack, network service, virtio-net driver, HTTP client |
-| [metallium-entropy-userspace](https://github.com/MetalliumOS/metallium-entropy-userspace) | The virtio-rng driver that feeds the kernel's random generator |
-| [metallium-input](https://github.com/MetalliumOS/metallium-input) | Input contract and touch drivers (placeholder, nothing written yet) |
-| [metallium-os-rock3c](https://github.com/MetalliumOS/metallium-os-rock3c) | Board port: Radxa ROCK 3C (RK3566) |
-| [metallium-fajita](https://github.com/MetalliumOS/metallium-fajita) | Board port: OnePlus 6T (SDM845) |
+| [Metallium-kernel](https://github.com/MetalliumOS/Metallium-kernel) | The kernel: boot, memory, scheduler, capabilities, IPC, IOMMU, plus the system programs, storage, program manager and tools |
+| [Eclipse-ui](https://github.com/MetalliumOS/Eclipse-ui) | The toolkit: window protocol, client library, themes, fonts, on-screen keyboard |
+| [Eclipse-shell](https://github.com/MetalliumOS/Eclipse-shell) | The desktop: start screen, program list, action centre, Settings, Files, Terminal |
+| [Metallium-greeter](https://github.com/MetalliumOS/Metallium-greeter) | The login screen: unlock the data volume, first-boot setup, log in, recovery key |
+| [Metallium-networking](https://github.com/MetalliumOS/Metallium-networking) | The IP stack, network service, virtio-net driver, HTTP client |
+| [Metallium-entropy](https://github.com/MetalliumOS/Metallium-entropy) | The virtio-rng driver that feeds the kernel's random generator |
+| [Metallium-input](https://github.com/MetalliumOS/Metallium-input) | Input contract and touch drivers (placeholder, nothing written yet) |
+| [Metallium-os-rock3c](https://github.com/MetalliumOS/Metallium-os-rock3c) | Board port: Radxa ROCK 3C (RK3566) |
+| [Metallium-fajita](https://github.com/MetalliumOS/Metallium-fajita) | Board port: OnePlus 6T (SDM845) |
 
 ## Try it
 
-You need `qemu-system-aarch64`, a Rust toolchain with the `aarch64-unknown-none-softfloat` target and `aarch64-linux-gnu-objcopy`. Clone `metallium-os`, `eclipse-shell` and `metallium-greeter` side by side, then in `metallium-os`:
+You need `qemu-system-aarch64`, a Rust toolchain with the `aarch64-unknown-none-softfloat` target and `aarch64-linux-gnu-objcopy`. Clone `Metallium-kernel`, `Metallium-networking`, `Metallium-entropy`, `Eclipse-shell` (with `Eclipse-ui`) and `Metallium-greeter` side by side, then in `Metallium-kernel`:
 
-    make run-window DESKTOP=../eclipse-shell GREETER=../metallium-greeter
+    make run-window DESKTOP=../Eclipse-shell GREETER=../Metallium-greeter
 
-More in [DEVELOPMENT.md](https://github.com/MetalliumOS/metallium-os/blob/main/DEVELOPMENT.md).
+More in [DEVELOPMENT.md](https://github.com/MetalliumOS/Metallium-kernel/blob/main/DEVELOPMENT.md).
 
 ## Licences
 
