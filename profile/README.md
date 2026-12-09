@@ -19,7 +19,7 @@ Captured from QEMU `virt` at 1024×768, on the system as it boots today.
 
 | Repository | What it is |
 |---|---|
-| [Metallium](https://github.com/MetalliumOS/Metallium) | **Start here.** The pieces below pinned together as submodules: one clone builds and runs the system |
+| [Metallium-OS](https://github.com/MetalliumOS/Metallium-OS) | **Start here.** The pieces below pinned together as submodules: one clone builds and runs the system |
 | [Metallium-kernel](https://github.com/MetalliumOS/Metallium-kernel) | The kernel: boot, memory, scheduler, capabilities, IPC, IOMMU, plus the system programs, storage, program manager and tools |
 | [Eclipse-ui](https://github.com/MetalliumOS/Eclipse-ui) | The toolkit: window protocol, client library, themes, fonts, on-screen keyboard |
 | [Eclipse-shell](https://github.com/MetalliumOS/Eclipse-shell) | The desktop: start screen, program list, action centre, Settings, Files, Terminal |
@@ -33,8 +33,8 @@ Captured from QEMU `virt` at 1024×768, on the system as it boots today.
 
 You need `qemu-system-aarch64`, a nightly Rust toolchain with the `aarch64-unknown-none-softfloat` target, and `aarch64-linux-gnu-objcopy`.
 
-    git clone --recursive https://github.com/MetalliumOS/Metallium
-    cd Metallium
+    git clone --recursive https://github.com/MetalliumOS/Metallium-OS
+    cd Metallium-OS
     make run
 
 More in [DEVELOPMENT.md](https://github.com/MetalliumOS/Metallium-kernel/blob/main/DEVELOPMENT.md).
