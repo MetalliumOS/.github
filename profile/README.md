@@ -21,8 +21,8 @@ Captured from QEMU `virt` at 1024×768, on the system as it boots today.
 |---|---|
 | [Metallium-OS](https://github.com/MetalliumOS/Metallium-OS) | **Start here.** The pieces below pinned together as submodules: one clone builds and runs the system |
 | [Metallium-kernel](https://github.com/MetalliumOS/Metallium-kernel) | The kernel: boot, memory, scheduler, capabilities, IPC, IOMMU, plus the system programs, storage, program manager and tools |
-| [Eclipse-ui](https://github.com/MetalliumOS/Eclipse-ui) | The toolkit: window protocol, client library, themes, fonts, on-screen keyboard |
-| [Eclipse-shell](https://github.com/MetalliumOS/Eclipse-shell) | The desktop: start screen, program list, action centre, Settings, Files, Terminal |
+| [Metallium-window-service](https://github.com/MetalliumOS/Metallium-window-service) | The desktop: window protocol, compositor with blur and glass, client library, home screen with pages, app drawer and notification shade |
+| [Metallium-graphics](https://github.com/MetalliumOS/Metallium-graphics) | Drawing: command lists, the software renderer, surfaces and swapchains, glass, and the Adreno command streams |
 | [Metallium-greeter](https://github.com/MetalliumOS/Metallium-greeter) | The login screen: unlock the data volume, first-boot setup, log in, recovery key |
 | [Metallium-networking](https://github.com/MetalliumOS/Metallium-networking) | The IP stack, network service, virtio-net driver, HTTP client |
 | [Metallium-entropy](https://github.com/MetalliumOS/Metallium-entropy) | The virtio-rng driver that feeds the kernel's random generator |
