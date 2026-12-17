@@ -4,14 +4,6 @@ A mobile operating system written in Rust: a capability microkernel for AArch64 
 
 > **Status: early.** Nothing here is audited. Each repository states its own limits.
 
-## What it looks like
-
-The login screen, captured from QEMU `virt` at 1024×768. (The desktop's screens will come back with new captures from the phone.)
-
-<table>
-<tr><td align="center"><img src="https://raw.githubusercontent.com/MetalliumOS/.github/main/profile/images/greeter-setup.png" width="260"><br><sub>First boot: make the administrator</sub></td><td align="center"><img src="https://raw.githubusercontent.com/MetalliumOS/.github/main/profile/images/greeter-login.png" width="260"><br><sub>Log in</sub></td><td align="center"><img src="https://raw.githubusercontent.com/MetalliumOS/.github/main/profile/images/greeter-personalised.png" width="260"><br><sub>Login screen in the last user's look</sub></td></tr>
-</table>
-
 ## The repositories
 
 | Repository | What it is |
