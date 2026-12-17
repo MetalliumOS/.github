@@ -8,22 +8,22 @@ A mobile operating system written in Rust: a capability microkernel for AArch64 
 
 | Repository | What it is |
 |---|---|
-| [Metallium-OS](https://github.com/MetalliumOS/Metallium-OS) | **Start here.** The pieces below pinned together as submodules: one clone builds and runs the system |
+| [MetalliumOS](https://github.com/MetalliumOS/MetalliumOS) | **Start here.** The pieces below pinned together as submodules: one clone builds and runs the system |
 | [Metallium-kernel](https://github.com/MetalliumOS/Metallium-kernel) | The kernel: boot, memory, scheduler, capabilities, IPC, IOMMU, plus the system programs, storage, program manager and tools |
 | [Metallium-window-service](https://github.com/MetalliumOS/Metallium-window-service) | The desktop: window protocol, compositor with blur and glass, client library, home screen with pages, app drawer and notification shade |
 | [Metallium-graphics](https://github.com/MetalliumOS/Metallium-graphics) | Drawing: command lists, the software renderer, surfaces and swapchains, glass, and the Adreno command streams |
 | [Metallium-greeter](https://github.com/MetalliumOS/Metallium-greeter) | The login screen: unlock the data volume, first-boot setup, log in, recovery key |
 | [Metallium-networking](https://github.com/MetalliumOS/Metallium-networking) | The IP stack, network service, virtio-net driver, HTTP client |
 | [Metallium-entropy](https://github.com/MetalliumOS/Metallium-entropy) | The virtio-rng driver that feeds the kernel's random generator |
-| [Metallium-os-rock3c](https://github.com/MetalliumOS/Metallium-os-rock3c) | Board port: Radxa ROCK 3C (RK3566) |
+| [MetalliumOS-rock3c](https://github.com/MetalliumOS/MetalliumOS-rock3c) | Board port: Radxa ROCK 3C (RK3566) |
 | [Metallium-fajita](https://github.com/MetalliumOS/Metallium-fajita) | Board port: OnePlus 6T (SDM845) |
 
 ## Try it
 
 You need `qemu-system-aarch64`, a nightly Rust toolchain with the `aarch64-unknown-none-softfloat` target, and `aarch64-linux-gnu-objcopy`.
 
-    git clone --recursive https://github.com/MetalliumOS/Metallium-OS
-    cd Metallium-OS
+    git clone --recursive https://github.com/MetalliumOS/MetalliumOS
+    cd MetalliumOS
     make run
 
 More in [DEVELOPMENT.md](https://github.com/MetalliumOS/Metallium-kernel/blob/main/DEVELOPMENT.md).
