@@ -1,6 +1,6 @@
 # MetalliumOS
 
-A mobile operating system written in Rust: a capability microkernel for AArch64 with its drivers, storage, networking and sessions in user space. It targets phones and tablets: touch first, small screens, programs that must not trust each other. It boots on QEMU `virt` and, through its board port, on the OnePlus 6T (display, touch, storage, the Adreno GPU and the modem's boot are working there); a second port targets the Radxa ROCK 3C.
+A mobile operating system written in Rust: a capability microkernel for AArch64 with its drivers, storage, networking and sessions in user space. It targets phones and tablets: touch first, small screens, programs that must not trust each other. It boots on QEMU `virt` and, through its board port, on the OnePlus 6T (display, touch, storage, the Adreno GPU, audio, the camera and Wi-Fi are working there); a second port targets the Radxa ROCK 3C.
 
 > **Status: early.** Nothing here is audited. Each repository states its own limits.
 
@@ -10,10 +10,12 @@ A mobile operating system written in Rust: a capability microkernel for AArch64 
 |---|---|
 | [MetalliumOS](https://github.com/MetalliumOS/MetalliumOS) | **Start here.** The pieces below pinned together as submodules: one clone builds and runs the system |
 | [Metallium-kernel](https://github.com/MetalliumOS/Metallium-kernel) | The kernel: boot, memory, scheduler, capabilities, IPC, IOMMU, plus the system programs, storage, program manager and tools |
-| [Metallium-window-service](https://github.com/MetalliumOS/Metallium-window-service) | The desktop: window protocol, compositor with blur and glass, client library, home screen with pages, app drawer and notification shade |
+| [Metallium-window-service](https://github.com/MetalliumOS/Metallium-window-service) | The desktop: window protocol, compositor, the apps' UI toolkit, start screen with tiles, status bar and notification shade, lock screen and apps |
 | [Metallium-graphics](https://github.com/MetalliumOS/Metallium-graphics) | Drawing: command lists, the software renderer, surfaces and swapchains, glass, and the Adreno command streams |
 | [Metallium-networking](https://github.com/MetalliumOS/Metallium-networking) | The IP stack, network service, virtio-net driver, HTTP client |
 | [Metallium-entropy](https://github.com/MetalliumOS/Metallium-entropy) | The virtio-rng driver that feeds the kernel's random generator |
+| [Metallium-std](https://github.com/MetalliumOS/Metallium-std) | Rust's standard library for MetalliumOS apps |
+| [Metallium-camera](https://github.com/MetalliumOS/Metallium-camera) | The camera stack |
 | [MetalliumOS-rock3c](https://github.com/MetalliumOS/MetalliumOS-rock3c) | Board port: Radxa ROCK 3C (RK3566) |
 | [Metallium-fajita](https://github.com/MetalliumOS/Metallium-fajita) | Board port: OnePlus 6T (SDM845) |
 
