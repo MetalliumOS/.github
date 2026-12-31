@@ -1,113 +1,165 @@
 # MetalliumOS developer portal
 
-Everything you need to build apps for MetalliumOS with the **Metallium App Runtime (MAR)**: the runtime that packages, starts, confines and supervises programs.
+Build apps for MetalliumOS in Rust. This page takes you from nothing to an app running on your screen, then points you to the details.
 
-[Quick start](#quick-start) · [How an app works](#how-an-app-works) · [Guides](#guides) · [Reference](#reference) · [Platform development](#platform-development)
+[Before you start](#before-you-start) · [Your first app](#your-first-app) · [How the code works](#how-the-code-works) · [Words used here](#words-used-here) · [Guides](#guides) · [Reference](#reference)
 
-> **Status: early.** The API level is 1 and still changes. There is no app store and no hosted documentation yet: the guides below link into the repositories.
+> **Status: early.** The API level is 1 and still changes. There is no app store yet: apps are built into the system image you run.
 
-## Quick start
+## Before you start
 
-1. **Get the system.** Clone and run it in the emulator ([set-up details](https://github.com/MetalliumOS/Metallium-kernel/blob/main/DEVELOPMENT.md)):
+You need Linux with:
 
-   ```sh
-   git clone --recursive https://github.com/MetalliumOS/MetalliumOS
-   cd MetalliumOS && make run
-   ```
+- `git`, `make` and `python3` with the `cryptography` package (it signs your app)
+- `qemu-system-aarch64` (the emulator)
+- Rust nightly, with the `aarch64-unknown-none-softfloat` target
+- `aarch64-linux-gnu-objcopy`
 
-2. **Create an app.** `cargo-metallium` is in the kernel repository's `tools/`:
+The first build downloads dependencies and takes a few minutes.
 
-   ```sh
-   cargo metallium new hello        # an app crate with a manifest
-   cargo metallium build            # builds and signs target/metallium/maps/hello.map
-   cargo metallium check            # the system's own package reader checks it
-   ```
+## Your first app
 
-3. **Describe it.** The manifest says what the app is and what it may ask for:
+**1. Get the system and start it once.**
 
-   ```text
-   id = notes
-   name = Notes
-   version = 1.0.0
-   permission = files
-   ability = main ui bin/notes
-   ```
+```sh
+git clone --recursive https://github.com/MetalliumOS/MetalliumOS
+cd MetalliumOS
+make run
+```
 
-4. **Run it.** Built packages go into the system image through `METALLIUM_EXTRA_PACKAGES`; see [Developer tooling](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#developer-tooling-toolscargo-metallium).
+A window opens. Choose a passphrase for the emulator's account, and you are on the start screen. Close the window.
 
-## How an app works
+**2. Create an app** (still in the `MetalliumOS` folder).
 
-| Concept | In short |
+```sh
+export PATH="$PWD/Metallium-kernel/tools:$PATH"   # so `cargo metallium` is found
+cargo metallium new hello
+```
+
+**3. Build it.**
+
+```sh
+cd hello
+cargo metallium build
+cd ..
+```
+
+**4. Run it.**
+
+```sh
+make run APPS="$PWD/hello/target/metallium/pkg"
+```
+
+Sign in, scroll to the end of the start screen and tap **Hello**. You see a counter and a button.
+
+**5. Change it.** Edit `hello/src/bin/hello.rs`, for example the button's text. Then repeat steps 3 and 4. Your account and data are kept.
+
+## How the code works
+
+Your app has three files that matter:
+
+| File | What it is |
 |---|---|
-| **Package** | One signed `.map` file: a manifest, the programs and their resources. |
-| **Ability** | An entry point of a package: `ui` (has windows, moves between foreground and background) or `service`. |
-| **Permissions** | The manifest is the ceiling. Sensitive ones (camera, photos, notifications, network, location, microphone, contacts) are also asked of the user, who can take any away later. |
-| **Confinement** | An app holds only the capabilities it was given: its own storage folder, and the services its permissions name. |
-| **Lifecycle** | The program manager starts, suspends, resumes and restarts apps; the app saves state through the SDK. |
-| **One look** | Apps draw through the system toolkit, so every app follows the user's theme. |
+| `src/bin/hello.rs` | The code |
+| `packages/hello.manifest` | The app's name, and what it is allowed to do |
+| `packages/hello.res/icon` | Its icon |
+
+The code has two parts. A **view** draws the window and reacts to touches:
+
+```rust
+impl View for Page {
+    fn draw(&mut self, f: &mut Frame) {
+        let safe = f.safe();               // the window without the system bars
+        let m = f.margin();
+        let mut y = safe.y + m;
+        y += f.heading(m, y, &format!("Tapped {} times", self.count)) + m;
+        self.button = Rect::new(m, y, safe.w - 2 * m, 120);
+        f.button(self.button, Tone::Accent, "Tap me", self.pressed);
+    }
+
+    fn pointer(&mut self, _id: u8, phase: Phase, x: i32, y: i32) -> bool {
+        // count a tap on the button; return true to draw again
+    }
+}
+```
+
+The **app** opens the window when it is created:
+
+```rust
+impl UIAbility for Hello {
+    fn on_create(&mut self, ctx: &AppContext) {
+        self.window = Some(app::open(ctx, "Hello", page));
+    }
+}
+```
+
+And the manifest:
+
+```text
+id = hello
+name = Hello
+version = 0.1.0
+heap_pages = 256          # memory, in pages of 4 KiB
+class = interactive
+permission = display      # it has a window
+ability = main ui bin/hello
+```
+
+Draw only with the toolkit's controls: your app then follows the user's theme by itself.
+
+**Good to know**
+
+- The `id` must be new: the tool refuses names the system already uses.
+- `cargo metallium new NAME --service` makes an app without a window.
+- Several apps: `APPS="/path/one/target/metallium/pkg /path/two/target/metallium/pkg"`. Use full paths.
+
+## Words used here
+
+| Word | Meaning |
+|---|---|
+| **MAR** | The Metallium App Runtime: it installs, starts and confines apps |
+| **Package** | Your app as one signed `.map` file |
+| **Ability** | An entry point of an app: `ui` (with a window) or `service` (without) |
+| **Manifest** | The file that says what the app is and what it may do |
+| **Permission** | A right the manifest asks for. The sensitive ones are also asked of the user |
+| **Magic** | The system's look for tiles and accented controls: the blurred wallpaper under the user's color |
 
 ## Guides
 
-**Start here**
+**Your app on the start screen**
 
-| Guide | What it covers |
+| I want to... | Read |
 |---|---|
-| [Programs and the app runtime](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md) | The main MAR document: everything below in one place |
-| [The application SDK](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#the-application-sdk-programssrcapprs) | `UIAbility` and `ServiceAbility`, the app context, storage, preferences, async tasks |
-| [Developer tooling](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#developer-tooling-toolscargo-metallium) | `cargo metallium new`, `build`, `check`, `info` |
+| Give it an icon | [An app's icon](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#an-apps-icon) |
+| Show information on its tile | [Live tiles](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#live-tiles) |
+| Choose the tile's size and color | [A tile's size and color](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#a-tiles-size-and-color) |
 
-**User interface**
+**What it can do**
 
-| Guide | What it covers |
+| I want to... | Read |
 |---|---|
-| [The UI toolkit](https://github.com/MetalliumOS/Metallium-window-service/blob/main/README.md) | `metallium_window::ui`: pages, buttons, switches, sliders, lists, text fields, menus, and the system look ("Magic") |
-| [Live tiles](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#live-tiles) | Put a count and lines of text on your app's home tile |
-| [A tile's size and color](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#a-tiles-size-and-color) | `res/widget`: fix the tile's size, give it your color |
-| [An app's icon](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#an-apps-icon) | `res/icon`: a vector icon for the tile and the app list |
+| Save data and settings | [The application SDK](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#the-application-sdk-programssrcapprs) |
+| Do work without blocking | [Async tasks](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#async-tasks-programssrcasync_rtrs) |
+| Use the camera, photos, microphone, contacts or network | [Asking the user](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#asking-the-user-programssrcpermissionsrs-in-progmgr-and-systemui) |
+| Open other apps and send notifications | [Intents and notifications](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#intents-and-notifications-programssrcintentsrs-notificationsrs-msgrs-in-progmgr-runtime-phase-4) |
+| Run while closed | [Background tasks](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#background-tasks-programssrctasksrs-in-progmgr-runtime-phase-4) |
+| Let the user pick or share a file | [Picking and sharing files](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#picking-and-sharing-files-programssrcpickerrs-in-progmgr-the-picker-is-metallium-window-serviceossrcbinpickerrs) |
+| Use Rust's standard library | [Metallium-std](https://github.com/MetalliumOS/Metallium-std#readme) |
 
-**Capabilities**
-
-| Guide | What it covers |
-|---|---|
-| [Permission policy](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#permission-policy) | What the manifest declares, what the user can take away, HTTPS for apps |
-| [Asking the user](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#asking-the-user-programssrcpermissionsrs-in-progmgr-and-systemui) | Requesting camera, photos, notifications, network, microphone, contacts |
-| [Intents, notifications and background tasks](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md) | Talking to other apps, notifying the user, running while closed |
-| [Camera](https://github.com/MetalliumOS/Metallium-kernel/blob/main/programs/src/media.rs) | The camera client: frames, exposure, focus, stills |
-| [Rust's standard library](https://github.com/MetalliumOS/Metallium-std#readme) | `std` on MetalliumOS: files, network, threads, processes, audio, and what is not supported |
-
-## Example: a live tile
-
-```rust
-use metallium_programs::tile;
-
-tile::set(&tile::Content { count: 3, lines: ["Buy milk".into(), "Call Sam".into()].into() });
-tile::clear(); // the icon and name alone again
-```
-
-The built-in apps are working examples: see [`os/src/bin`](https://github.com/MetalliumOS/Metallium-window-service/tree/main/os/src/bin) (Notes, Calculator, Camera, Gallery, Music, Settings and more) and the SDK sample [`notes.rs`](https://github.com/MetalliumOS/Metallium-kernel/blob/main/programs/src/bin/notes.rs).
+**Learn from real apps.** The built-in apps are in [`os/src/bin`](https://github.com/MetalliumOS/Metallium-window-service/tree/main/os/src/bin). Start with [`calculator.rs`](https://github.com/MetalliumOS/Metallium-window-service/blob/main/os/src/bin/calculator.rs).
 
 ## Reference
 
+These are detailed documents, written for people working on the system.
+
 | Document | What it is |
 |---|---|
-| [ABI](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/ABI.md) | System calls, capabilities, memory, threads, the compatibility contract |
-| [Desktop interface](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/DESKTOP-INTERFACE.md) | What the system expects of a desktop and its shell |
-| [Kernel](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/KERNEL.md) | How the kernel is built |
-| [Encryption](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/ENCRYPTION.md) | How user data is protected |
+| [Programs and the app runtime](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md) | Everything about MAR |
+| [ABI](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/ABI.md) | System calls, capabilities, memory, threads |
 | [Security](https://github.com/MetalliumOS/Metallium-kernel/blob/main/SECURITY.md) | The threat model and known findings |
-
-## Platform development
-
-Working on the system itself, or bringing it to new hardware:
-
-| Document | What it is |
-|---|---|
-| [Developing MetalliumOS](https://github.com/MetalliumOS/Metallium-kernel/blob/main/DEVELOPMENT.md) | Set-up, build, tests, conventions |
-| [Porting](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PORTING.md) | What a new board has to supply |
-| [The board contract](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/BOARD-SYNC.md) | Hooks, driver files and roles a board overlay provides |
-| [Drivers as user tasks](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/DRIVER-PLAN.md) | How drivers are confined and how they talk to the system |
-| [The GPU compositor](https://github.com/MetalliumOS/Metallium-window-service/blob/main/docs/gpu-compositor.md) | How windows reach the screen |
+| [Developing MetalliumOS](https://github.com/MetalliumOS/Metallium-kernel/blob/main/DEVELOPMENT.md) | Build, tests and conventions for the system itself |
+| [Porting](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PORTING.md) and [the board contract](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/BOARD-SYNC.md) | Bringing it to new hardware |
 
 ## Getting help
 
-Open an issue in the repository the question is about. For anything about apps or MAR, that is [Metallium-kernel](https://github.com/MetalliumOS/Metallium-kernel/issues).
+Open an [issue](https://github.com/MetalliumOS/Metallium-kernel/issues).
