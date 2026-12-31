@@ -2,9 +2,9 @@
 
 Build apps for MetalliumOS in Rust. This page takes you from nothing to an app running on your screen, then points you to the details.
 
-[Before you start](#before-you-start) · [Your first app](#your-first-app) · [How the code works](#how-the-code-works) · [Words used here](#words-used-here) · [Guides](#guides) · [Reference](#reference)
+[Before you start](#before-you-start) · [Your first app](#your-first-app) · [Put it on a phone](#put-it-on-a-phone) · [How the code works](#how-the-code-works) · [Words used here](#words-used-here) · [Guides](#guides) · [Reference](#reference)
 
-> **Status: early.** The API level is 1 and still changes. There is no app store yet: apps are built into the system image you run.
+> **Status: early.** The API level is 1 and still changes. There is no app store yet: you build an app into the emulator's system image, or sideload it onto a phone over USB.
 
 ## Before you start
 
@@ -53,6 +53,40 @@ make run APPS="$PWD/hello/target/metallium/pkg"
 Sign in, scroll to the end of the start screen and tap **Hello**. You see a counter and a button.
 
 **5. Change it.** Edit `hello/src/bin/hello.rs`, for example the button's text. Then repeat steps 3 and 4. Your account and data are kept.
+
+## Put it on a phone
+
+You can sideload a built app (a `.map` file) onto a phone that runs MetalliumOS, without flashing it again.
+
+**The phone needs**
+
+- A developer build of MetalliumOS (built with USB push, as the board repository's image script does), made from the **same checkout** you build your app with: the phone only accepts packages signed with a key it trusts.
+- Settings > Developer options > **USB control** turned on.
+- Someone logged in, and a USB cable to your computer.
+
+**Install**
+
+```sh
+cd hello
+cargo metallium build
+cargo metallium install                     # everything just built
+cargo metallium install path/to/app.map     # or any .map file
+```
+
+The phone answers, for example `[push] hello: installed`. The app appears on the start screen and stays after a restart, for the user who was logged in. Run `install` again to update it.
+
+**Remove it** in Settings > Apps.
+
+**Refused?** The answer says why:
+
+| Message | Meaning |
+|---|---|
+| signed with a key this phone does not trust | Your checkout is not the one the phone's image was built from |
+| the name is taken by the system, or it asks for a system role | Choose another `id`; sideloaded apps cannot be the shell or see all files |
+| signed with another key is installed | Uninstall the old app first |
+| no answer from the phone | Check the cable, USB control, and that it is a developer build |
+
+The port is `/dev/ttyACM0` by default; use `--port` for another.
 
 ## How the code works
 
