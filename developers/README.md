@@ -75,6 +75,14 @@ cargo metallium install path/to/app.map     # or any .map file
 
 The phone answers, for example `[push] hello: installed`. The app appears on the start screen and stays after a restart, for the user who was logged in. Run `install` again to update it.
 
+**Or install from the phone itself**
+
+1. Turn on internal storage access (Settings > Developer options) and copy your `.map` file to the phone, from `target/metallium/maps/`. The top folder or a folder in it both work.
+2. On the phone open Settings > Apps > **Install from storage**.
+3. Tap your app, read what it asks for, and tap **Install**.
+
+The same checks apply as over USB, and the file must be 4 MiB or smaller. Your file stays where you put it.
+
 **Remove it** in Settings > Apps.
 
 **Refused?** The answer says why:
