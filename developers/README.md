@@ -92,6 +92,7 @@ The same checks apply as over USB, and the file must be 4 MiB or smaller. Your f
 | signed with a key this phone does not trust | Your checkout is not the one the phone's image was built from |
 | the name is taken by the system, or it asks for a system role | Choose another `id`; sideloaded apps cannot be the shell or see all files |
 | signed with another key is installed | Uninstall the old app first |
+| The administrator has not allowed this | A child account is signed in: the administrator allows installs in Settings > Child accounts |
 | no answer from the phone | Check the cable, USB control, and that it is a developer build |
 
 The port is `/dev/ttyACM0` by default; use `--port` for another.
