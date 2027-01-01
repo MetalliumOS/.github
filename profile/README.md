@@ -23,7 +23,7 @@ The system is not tied to one device. It runs on QEMU and, through a board port,
 | **Microkernel** | Capabilities, IPC, scheduling and memory in the kernel. Nothing else: drivers and services are user tasks behind an IOMMU. |
 | **Rust throughout** | Kernel, drivers, services, toolkit and apps. Rust's standard library is ported for apps. |
 | **App runtime (MAR)** | Signed packages, declared and user-granted permissions, lifecycle, background tasks, intents, notifications, live tiles. |
-| **Its own desktop** | A GPU compositor, a UI toolkit with one system look, a start screen with tiles, a notification shade, and a lock and login screen. |
+| **Its own desktop** | A GPU compositor, a UI toolkit with one system look, a start screen with tiles, an action center, and a lock and login screen. |
 | **Its own stacks** | TCP/IP, DHCP, DNS, TLS and Wi-Fi (WPA2); audio; camera; a file system with encryption and multiple users. |
 
 ## What works today
@@ -34,7 +34,7 @@ The system is not tied to one device. It runs on QEMU and, through a board port,
 | Display and touch | Yes | Yes, GPU composited |
 | Networking | Yes (virtio) | Wi-Fi with DHCP, DNS and HTTPS |
 | Camera | n/a | Viewfinder and photos |
-| Audio | n/a | Experimental |
+| Audio | n/a | Playback and microphone recording |
 | Mobile data | n/a | Not done |
 
 ## Get started
@@ -61,7 +61,7 @@ Apps are written in Rust against the **Metallium App Runtime (MAR)**. The [devel
 |---|---|
 | [MetalliumOS](https://github.com/MetalliumOS/MetalliumOS) | **Start here.** Every piece pinned together as submodules: one clone builds and runs the system |
 | [Metallium-kernel](https://github.com/MetalliumOS/Metallium-kernel) | The kernel, the system services, storage, the program manager, the app SDK and the tools |
-| [Metallium-window-service](https://github.com/MetalliumOS/Metallium-window-service) | The desktop: window protocol, compositor, UI toolkit, start screen, status bar and shade, lock screen, and the built-in apps |
+| [Metallium-window-service](https://github.com/MetalliumOS/Metallium-window-service) | The desktop: window protocol, compositor, UI toolkit, start screen, status bar and action center, lock screen, and the built-in apps |
 
 **Stacks and libraries**
 

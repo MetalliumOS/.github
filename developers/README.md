@@ -177,7 +177,7 @@ Pull down to refresh comes with the window. Load your data again in `fn refresh(
 |---|---|
 | Give it an icon | [An app's icon](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#an-apps-icon) |
 | Show information on its tile | [Live tiles](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#live-tiles) |
-| Choose the tile's size and color | [A tile's size and color](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#a-tiles-size-and-color) |
+| Choose the tile's size | [A tile's size](https://github.com/MetalliumOS/Metallium-kernel/blob/main/docs/PROGRAMS.md#a-tiles-size) |
 
 **What it can do**
 
