@@ -167,7 +167,7 @@ Pull down to refresh comes with the window. Load your data again in `fn refresh(
 | **Ability** | An entry point of an app: `ui` (with a window) or `service` (without) |
 | **Manifest** | The file that says what the app is and what it may do |
 | **Permission** | A right the manifest asks for. The sensitive ones are also asked of the user |
-| **Magic** | The system's look for tiles, headings and the controls that are on or matter most: the blurred wallpaper showing through. The user picks the wallpaper and sets its blur and vibrancy |
+| **Magic** | The system's look for tiles, headings and the controls that are on or matter most: the wallpaper showing through. The wallpaper is two colours drifting slowly, and the user picks both |
 
 ## Guides
 
