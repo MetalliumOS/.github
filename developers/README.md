@@ -148,7 +148,7 @@ permission = display      # it has a window
 ability = main ui bin/hello
 ```
 
-Draw only with the toolkit's controls: your app then follows the user's theme by itself.
+Draw only with the toolkit's controls: your app then follows the user's theme by itself. Among them are buttons, switches, checkboxes (`f.checkbox(r, "Label", checked, true, pressed)`), sliders, rows, text fields and menus; the Toolkit app on the phone shows every one.
 
 Pull down to refresh comes with the window. Load your data again in `fn refresh(&mut self)`; the system does the movement. If your app uses downward drags for something else, such as drawing, return `false` from `fn can_refresh(&self)`.
 
@@ -167,7 +167,7 @@ Pull down to refresh comes with the window. Load your data again in `fn refresh(
 | **Ability** | An entry point of an app: `ui` (with a window) or `service` (without) |
 | **Manifest** | The file that says what the app is and what it may do |
 | **Permission** | A right the manifest asks for. The sensitive ones are also asked of the user |
-| **Magic** | The system's look for tiles, headings, sliders and switches that are on: the wallpaper showing through. Buttons are plain grey. The wallpaper is two colours drifting slowly, and the user picks both, how soft their overlap is and how fast they move |
+| **Magic** | The system's look for tiles, headings, sliders, and switches and checkboxes that are on: the wallpaper showing through. Buttons are plain grey. The wallpaper is two colours drifting slowly, and the user picks both, how soft their overlap is and how fast they move |
 
 ## Guides
 
