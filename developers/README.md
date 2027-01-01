@@ -150,6 +150,8 @@ ability = main ui bin/hello
 
 Draw only with the toolkit's controls: your app then follows the user's theme by itself.
 
+Pull down to refresh comes with the window. Load your data again in `fn refresh(&mut self)`; the system does the movement. If your app uses downward drags for something else, such as drawing, return `false` from `fn can_refresh(&self)`.
+
 **Good to know**
 
 - The `id` must be new: the tool refuses names the system already uses.
@@ -165,7 +167,7 @@ Draw only with the toolkit's controls: your app then follows the user's theme by
 | **Ability** | An entry point of an app: `ui` (with a window) or `service` (without) |
 | **Manifest** | The file that says what the app is and what it may do |
 | **Permission** | A right the manifest asks for. The sensitive ones are also asked of the user |
-| **Magic** | The system's look for tiles and accented controls: the blurred wallpaper under the user's color |
+| **Magic** | The system's look for tiles and accented controls: the blurred wallpaper under the user's accent color. The user sets its blur, tint and vibrancy |
 
 ## Guides
 
