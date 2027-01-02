@@ -150,6 +150,8 @@ ability = main ui bin/hello
 
 Draw only with the toolkit's controls: your app then follows the user's theme by itself. Among them are buttons, switches, checkboxes (`f.checkbox(r, "Label", checked, true, pressed)`), sliders, rows, text fields and menus; the Toolkit app on the phone shows every one.
 
+The system clock (`SystemTime`) is UTC. To show a time or date, turn it into the user's time zone first: `metallium_window::clock::local(utc_secs)`, then `clock::civil(...)`. Your window is drawn again when the user changes the zone.
+
 Pull down to refresh comes with the window. Load your data again in `fn refresh(&mut self)`; the system does the movement. If your app uses downward drags for something else, such as drawing, return `false` from `fn can_refresh(&self)`.
 
 **Good to know**
