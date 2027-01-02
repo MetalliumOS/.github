@@ -148,7 +148,9 @@ permission = display      # it has a window
 ability = main ui bin/hello
 ```
 
-Draw only with the toolkit's controls: your app then follows the user's theme by itself. Among them are buttons, switches, checkboxes (`f.checkbox(r, "Label", checked, true, pressed)`), sliders, rows, text fields and menus; the Toolkit app on the phone shows every one.
+Draw only with the toolkit's controls: your app then follows the user's theme by itself. Among them are buttons, switches, checkboxes (`f.checkbox(r, "Label", checked, true, pressed)`), radio buttons, dropdowns, number steppers, sliders, rows, text fields and menus; the Toolkit app on the phone shows every one.
+
+To ask for a date, a time, one of a list or a colour, do not build a page for it: call `window.pick(tag, Pick::Date { .. })` and take the answer in your view's `picked(tag, value)`.
 
 The system clock (`SystemTime`) is UTC. To show a time or date, turn it into the user's time zone first: `metallium_window::clock::local(utc_secs)`, then `clock::civil(...)`. Your window is drawn again when the user changes the zone.
 
@@ -169,7 +171,7 @@ Pull down to refresh comes with the window. Load your data again in `fn refresh(
 | **Ability** | An entry point of an app: `ui` (with a window) or `service` (without) |
 | **Manifest** | The file that says what the app is and what it may do |
 | **Permission** | A right the manifest asks for. The sensitive ones are also asked of the user |
-| **Magic** | The system's look for tiles, headings, sliders, and switches and checkboxes that are on: the wallpaper showing through. Buttons are plain grey. The wallpaper is two colours drifting slowly, and the user picks both, how soft their overlap is and how fast they move |
+| **Magic** | The system's look for what is chosen or on, and for tiles, headings and sliders: the wallpaper showing through. Buttons are plain grey. The wallpaper is two colours drifting slowly, and the user picks both, how soft their overlap is and how fast they move |
 
 ## Guides
 
