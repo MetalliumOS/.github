@@ -150,7 +150,9 @@ ability = main ui bin/hello
 
 Draw only with the toolkit's controls: your app then follows the user's theme by itself. Among them are buttons, switches, checkboxes (`f.checkbox(r, "Label", checked, true, pressed)`), radio buttons, dropdowns, number steppers, sliders, rows, text fields and menus; the Toolkit app on the phone shows every one.
 
-To ask for a date, a time, one of a list or a colour, do not build a page for it: call `window.pick(tag, Pick::Date { .. })` and take the answer in your view's `picked(tag, value)`.
+For a page that scrolls, use `f.scrolled(...)`; the system handles the scrolling. If your app stops with `memory allocation ... failed`, give it more memory with `heap_pages` in the manifest (new apps with a window start with 1024, which is 4 MiB). If you built your app earlier, build it again to get the latest toolkit fixes.
+
+To ask for a date, a time, one of a list or a colour, do not build a page for it: call `window.pick(tag, Pick::Date { .. })` and take the answer in your view's `picked(tag, value)`. To confirm something, call `window.dialog(tag, Dialog::new("Delete?", "It cannot be undone."))` and take the answer in `answered(tag, ok)`.
 
 The system clock (`SystemTime`) is UTC. To show a time or date, turn it into the user's time zone first: `metallium_window::clock::local(utc_secs)`, then `clock::civil(...)`. Your window is drawn again when the user changes the zone.
 
